@@ -111,3 +111,11 @@ nav button.on { color: var(--accent); }
 .player footer .btn { background: rgba(255,255,255,.18); border-color: transparent; color: #fff; font-size: 22px; }
 .player footer .btn.primary { background: #fff; color: var(--ink); }
 .p-next { text-align: center; margin: 10px 0 0; }
+
+/* App shell: fills the whole screen; only <main> scrolls and the tab bar is part of the layout.
+   (iOS home-screen apps can draw fixed bars mid-screen, and 100vh falls short there.) */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+#root { position: fixed; inset: 0; display: flex; flex-direction: column; }
+main { flex: 1 1 auto; min-height: 0; width: 100%; max-width: none; overflow-y: auto; overflow-x: clip; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; padding-bottom: 16px; }
+.page { max-width: 560px; margin: 0 auto; }
+nav { position: relative; flex: 0 0 auto; }

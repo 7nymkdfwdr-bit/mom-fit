@@ -15,7 +15,7 @@ export default function App() {
   const [sessionId, setSessionId] = useState<number | null>(null);
   const [s] = useSettings();
   useEffect(() => setAudio(s.sound, s.voice), [s.sound, s.voice]);
-  useEffect(() => { window.scrollTo(0, 0); }, [tab, sessionId]);
+  useEffect(() => { document.querySelector('main')?.scrollTo(0, 0); }, [tab, sessionId]);
   const open = (id: number) => { setSessionId(id); setTab('today'); };
   return (
     <>
